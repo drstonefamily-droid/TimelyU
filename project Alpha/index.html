@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INVINCIBLE INC</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:
+    radial-gradient(circle at top,#40105c 0%,#120018 35%,#050509 100%);
+    color:white;
+    overflow-x:hidden;
+}
+
+/* purple glow background */
+body::before{
+    content:"";
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:
+    radial-gradient(circle at 20% 20%, rgba(168,85,247,0.25), transparent 25%),
+    radial-gradient(circle at 80% 30%, rgba(139,92,246,0.2), transparent 25%),
+    radial-gradient(circle at 50% 80%, rgba(192,132,252,0.15), transparent 30%);
+    z-index:-1;
+}
+
+.container{
+    width:100%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:90px;
+    padding:80px 0;
+}
+
+.top-text{
+    text-align:center;
+}
+
+.top-text h2{
+    font-size:16px;
+    letter-spacing:8px;
+    font-weight:300;
+    color:#ffffff;
+}
+
+.top-text p{
+    margin-top:15px;
+    color:#c084fc;
+    letter-spacing:4px;
+    font-size:14px;
+}
+
+.card{
+    width:82%;
+    max-width:1150px;
+    min-height:420px;
+    background:
+    linear-gradient(145deg,
+    rgba(7,7,15,0.95),
+    rgba(18,18,35,0.95));
+    border:1px solid rgba(168,85,247,0.25);
+    border-radius:18px;
+    position:relative;
+    overflow:hidden;
+    padding:50px;
+    box-shadow:
+    0 0 25px rgba(168,85,247,0.12),
+    0 0 60px rgba(111,0,255,0.1),
+    inset 0 0 25px rgba(255,255,255,0.02);
+    transition:0.4s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    box-shadow:
+    0 0 40px rgba(168,85,247,0.2),
+    0 0 90px rgba(111,0,255,0.2);
+}
+
+.logo{
+    position:absolute;
+    top:35px;
+    left:35px;
+    font-size:18px;
+    font-weight:bold;
+    line-height:18px;
+    letter-spacing:2px;
+}
+
+.nav{
+    position:absolute;
+    top:40px;
+    right:45px;
+    display:flex;
+    gap:40px;
+    font-size:12px;
+    letter-spacing:3px;
+    color:#d8b4fe;
+}
+
+.center{
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.center h1{
+    font-size:90px;
+    letter-spacing:10px;
+    color:white;
+    text-shadow:
+    0 0 10px #c084fc,
+    0 0 20px #a855f7,
+    0 0 35px #7e22ce;
+}
+
+.center p{
+    margin-top:20px;
+    letter-spacing:5px;
+    color:#d8b4fe;
+}
+
+.small-text{
+    position:absolute;
+    bottom:25px;
+    left:35px;
+    color:#c084fc;
+    font-size:14px;
+}
+
+.right-text{
+    position:absolute;
+    right:15px;
+    bottom:60px;
+    transform:rotate(90deg);
+    color:#c084fc;
+    font-size:11px;
+    letter-spacing:4px;
+}
+
+/* second card */
+.project-title{
+    font-size:72px;
+    color:white;
+    text-shadow:
+    0 0 12px #c084fc,
+    0 0 25px #9333ea;
+}
+
+.project-sub{
+    margin-top:15px;
+    letter-spacing:4px;
+    color:#d8b4fe;
+}
+
+/* about section */
+.about{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:40px;
+    height:100%;
+}
+
+.about-text{
+    width:50%;
+}
+
+.about-text h3{
+    color:#d8b4fe;
+    letter-spacing:4px;
+    margin-bottom:10px;
+}
+
+.about-text h1{
+    font-size:60px;
+    margin-bottom:25px;
+    color:white;
+    text-shadow:
+    0 0 10px #c084fc;
+}
+
+.about-text p{
+    line-height:2;
+    color:#d4d4d8;
+    font-size:17px;
+}
+
+.invincible-bg{
+    width:45%;
+    height:320px;
+    border-radius:15px;
+    background:
+    linear-gradient(rgba(0,0,0,0.4),rgba(0,0,0,0.6)),
+    url('https://wallpapers.com/images/featured/invincible-pictures-nh7f38d8l8ou1s5q.jpg');
+    background-size:cover;
+    background-position:center;
+    box-shadow:
+    0 0 30px rgba(168,85,247,0.25);
+}
+
+/* footer */
+.footer{
+    text-align:center;
+    padding-bottom:70px;
+}
+
+.footer h1{
+    font-size:22px;
+    letter-spacing:6px;
+    color:#e9d5ff;
+}
+
+.footer p{
+    margin-top:18px;
+    color:#a1a1aa;
+    letter-spacing:3px;
+}
+
+@media(max-width:900px){
+
+    .center h1{
+        font-size:55px;
+    }
+
+    .project-title{
+        font-size:45px;
+    }
+
+    .about{
+        flex-direction:column;
+    }
+
+    .about-text,
+    .invincible-bg{
+        width:100%;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="top-text">
+        <h2>A TEST WEBSITE — BOLD</h2>
+        <p>BY TIMELY BOLD</p>
+    </div>
+
+    <!-- FIRST CARD -->
+
+    <div class="card">
+
+        <div class="logo">
+            TIM<br>
+            ELY
+        </div>
+
+        <div class="nav">
+            <span>PROJECT</span>
+            <span>ALPHA</span>
+        </div>
+
+        <div class="center">
+            <h1>INVINCIBLE INC</h1>
+            <p>INITIAL TESTING</p>
+        </div>
+
+        <div class="small-text">.01</div>
+        <div class="right-text">SCROLL</div>
+
+    </div>
+
+    <!-- SECOND CARD -->
+
+    <div class="card">
+
+        <div class="logo">
+            TIM<br>
+            ELY
+        </div>
+
+        <div class="nav">
+            <span>PROJECT</span>
+            <span>ALPHA</span>
+        </div>
+
+        <div class="center">
+            <h1 class="project-title">TimelyU</h1>
+            <p class="project-sub">THE INVINCIBLE ARCHANGEL</p>
+        </div>
+
+        <div class="small-text">.02</div>
+        <div class="right-text">EXPLORE</div>
+
+    </div>
+
+    <!-- THIRD CARD -->
+
+    <div class="card">
+
+        <div class="logo">
+            TIM<br>
+            ELY
+        </div>
+
+        <div class="nav">
+            <span>PROJECT</span>
+            <span>ALPHA</span>
+        </div>
+
+        <div class="about">
+
+            <div class="about-text">
+
+                <h3>ABOUT</h3>
+
+                <h1>TIMELY</h1>
+
+                <p>
+                    19, med student.<br><br>
+
+                    I speak multiple languages and spend most of my time either studying,
+                    overthinking life, or hanging out with friends.<br><br>
+
+                    Over the past few months I’ve been trying to rebuild myself,
+                    find my motivation again, and figure out what actually gives my life meaning.<br><br>
+
+                    I’m still pushing myself to grow and succeed
+                    no matter what gets thrown at me.
+                </p>
+
+            </div>
+
+            <div class="invincible-bg"></div>
+
+        </div>
+
+        <div class="small-text">.03</div>
+        <div class="right-text">INFO</div>
+
+    </div>
+
+    <!-- FOOTER -->
+
+    <div class="footer">
+        <h1>"IT'S NOT ABOUT BEING THE STRONGEST."</h1>
+        <p>IT'S ABOUT NEVER GIVING UP.</p>
+    </div>
+
+</div>
+
+</body>
+</html>
